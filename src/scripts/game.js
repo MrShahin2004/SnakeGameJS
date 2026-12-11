@@ -21,6 +21,12 @@ let Snake = [
   { GridX: 8, GridY: 10 },
 ];
 
+// Food Data
+let Food = {
+  GridX: Math.floor(Math.random() * GridSize),
+  GridY: Math.floor(Math.random() * GridSize),
+};
+
 let CurrentMovementDirection = {
   X: 1,
   Y: 0,
@@ -29,12 +35,6 @@ let CurrentMovementDirection = {
 let NextMovementDirection = {
   X: 1,
   Y: 0,
-};
-
-// Food Data
-let Food = {
-  GridX: Math.floor(Math.random() * GridSize),
-  GridY: Math.floor(Math.random() * GridSize),
 };
 
 // Listening for keyboard inputs
@@ -67,7 +67,7 @@ function ListenKeyDown(KeyboardEvent) {
       break;
   }
 
-  KeyboardEvent.prevenDefault();
+  KeyboardEvent.preventDefault();
 
   let IsOppositeDirection =
     RequestedDirection.X === -CurrentMovementDirection.X &&
