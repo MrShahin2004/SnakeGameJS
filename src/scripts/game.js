@@ -21,11 +21,33 @@ let Snake = [
   { GridX: 8, GridY: 10 },
 ];
 
+function DrawSnake(snake) {
+  DrawingContext.fillStyle = "green";
+  snake.forEach((BodySegment) => {
+    DrawingContext.fillRect(
+      BodySegment.GridX * CellSize,
+      BodySegment.GridY * CellSize,
+      CellSize,
+      CellSize,
+    );
+  });
+}
+
 // Food Data
 let Food = {
   GridX: Math.floor(Math.random() * GridSize),
   GridY: Math.floor(Math.random() * GridSize),
 };
+
+function DrawFood(food) {
+  DrawingContext.fillStyle = "red";
+  DrawingContext.fillRect(
+    food.GridX * CellSize,
+    food.GridY * CellSize,
+    CellSize,
+    CellSize,
+  );
+}
 
 let CurrentMovementDirection = {
   X: 1,
@@ -128,24 +150,10 @@ function RenderScreen() {
   DisplayGridLines();
 
   // Drawing Snake
-  DrawingContext.fillStyle = "green";
-  Snake.forEach((BodySegment) => {
-    DrawingContext.fillRect(
-      BodySegment.GridX * CellSize,
-      BodySegment.GridY * CellSize,
-      CellSize,
-      CellSize,
-    );
-  });
+  DrawSnake(Snake);
 
   // Drawing Food
-  DrawingContext.fillStyle = "red";
-  DrawingContext.fillRect(
-    Food.GridX * CellSize,
-    Food.GridY * CellSize,
-    CellSize,
-    CellSize,
-  );
+  DrawFood(Food);
 }
 
 let MoveInterval = 150;
