@@ -31,16 +31,11 @@ let NextMovementDirection = {
   Y: 0,
 };
 
-// Generating a Random Position for Food
-function GenerateRandomFoodPosition() {
-  return {
-    GridX: Math.floor(Math.random() * GridSize),
-    GridY: Math.floor(Math.random() * CellSize),
-  };
-}
-
 // Food Data
-let Food = GenerateRandomFoodPosition();
+let Food = {
+  GridX: Math.floor(Math.random() * GridSize),
+  GridY: Math.floor(Math.random() * GridSize),
+};
 
 // Listening for keyboard inputs
 function ListenKeyDown(KeyboardEvent) {
