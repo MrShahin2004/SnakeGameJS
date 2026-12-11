@@ -67,6 +67,8 @@ function ListenKeyDown(KeyboardEvent) {
       break;
   }
 
+  if (!RequestedDirection) return;
+
   KeyboardEvent.preventDefault();
 
   let IsOppositeDirection =
@@ -85,13 +87,13 @@ function GetInput() {
 
 // Updating States
 function UpdateState() {
+  // Updating Movement Direction
   CurrentMovementDirection = NextMovementDirection;
 
   let Head = Snake[0];
-
   let NewHead = {
-    X: Head.GridX + CurrentMovementDirection.X,
-    Y: Head.GridY + CurrentMovementDirection.Y,
+    GridX: Head.GridX + CurrentMovementDirection.X,
+    GridY: Head.GridY + CurrentMovementDirection.Y,
   };
 
   Snake.unshift(NewHead);
@@ -119,7 +121,7 @@ function DisplayGridLines() {
 }
 
 // Rendering the Game
-function RenderVisual() {
+function RenderScreen() {
   // Clearing Whole Canvas First
   DrawingContext.clearRect(0, 0, CanvasSize, CanvasSize);
 
@@ -151,16 +153,15 @@ let LastMoveTime = 0;
 
 // Running the Game
 function ExecuteGame(CurrentTime) {
-  GetInput();
-
   if (CurrentTime - LastMoveTime >= MoveInterval) {
     UpdateState();
     LastMoveTime = CurrentTime;
   }
 
-  RenderVisual();
+  RenderScreen();
 
   requestAnimationFrame(ExecuteGame);
 }
 
+GetInput();
 requestAnimationFrame(ExecuteGame);
