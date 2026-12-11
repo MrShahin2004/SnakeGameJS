@@ -21,6 +21,15 @@ let Snake = [
   { GridX: 8, GridY: 10 },
 ];
 
+// Food Data
+let Food = {
+  GridX: Math.floor(Math.random() * GridSize),
+  GridY: Math.floor(Math.random() * GridSize),
+};
+
+// Game Over State
+let IsGameOver = false;
+
 function DrawSnake(snake) {
   DrawingContext.fillStyle = "green";
   snake.forEach((BodySegment) => {
@@ -33,12 +42,6 @@ function DrawSnake(snake) {
   });
 }
 
-// Food Data
-let Food = {
-  GridX: Math.floor(Math.random() * GridSize),
-  GridY: Math.floor(Math.random() * GridSize),
-};
-
 function DrawFood(food) {
   DrawingContext.fillStyle = "red";
   DrawingContext.fillRect(
@@ -47,6 +50,18 @@ function DrawFood(food) {
     CellSize,
     CellSize,
   );
+}
+
+function DrawGameOver() {
+  DrawingContext.fillStyle = "rgba(0, 0, 0, 0.65)";
+  DrawingContext.fillRect(0, 0, CanvasSize, CanvasSize);
+
+  DrawingContext.fillStyle = "#ffffff";
+  DrawingContext.font = "bold 36px Arial";
+  DrawingContext.textAlign = "center";
+  DrawingContext.textBaseline = "middle";
+
+  DrawingContext.fillText("GAME OVER", CanvasSize / 2, CanvasSize / 2);
 }
 
 let CurrentMovementDirection = {
@@ -102,6 +117,34 @@ function ListenKeyDown(KeyboardEvent) {
   }
 }
 
+// Detecting Collisions
+
+// Detecting Wall Collision
+function HasWallCollision(snake) {
+  let Head = snake[0];
+
+  return (
+    Head.GridX < 0 ||
+    Head.GridX >= GridSize ||
+    Head.GridY < 0 ||
+    Head.GridY >= GridSize
+  );
+}
+
+function HasSelfCollision(snake) {
+  let Head = snake[0];
+
+  for (let i = 1; i < snake.length; i++) {
+    let Segment = snake[i];
+
+    if (Head.GridX === Segment.GridX && Head.GridY === Segment.GridY) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 // Getting Input
 function GetInput() {
   $.addEventListener("keydown", ListenKeyDown);
@@ -120,6 +163,10 @@ function UpdateState() {
 
   Snake.unshift(NewHead);
   Snake.pop();
+
+  if (HasWallCollision(Snake) || HasSelfCollision(Snake)) {
+    IsGameOver = true;
+  }
 }
 
 // Displaying Grid Lines
@@ -154,6 +201,10 @@ function RenderScreen() {
 
   // Drawing Food
   DrawFood(Food);
+
+  if (IsGameOver) {
+    DrawGameOver();
+  }
 }
 
 let MoveInterval = 150;
@@ -161,14 +212,18 @@ let LastMoveTime = 0;
 
 // Running the Game
 function ExecuteGame(CurrentTime) {
-  if (CurrentTime - LastMoveTime >= MoveInterval) {
-    UpdateState();
-    LastMoveTime = CurrentTime;
+  if (!IsGameOver) {
+    if (CurrentTime - LastMoveTime >= MoveInterval) {
+      UpdateState();
+      LastMoveTime = CurrentTime;
+    }
   }
 
   RenderScreen();
 
-  requestAnimationFrame(ExecuteGame);
+  if (!IsGameOver) {
+    requestAnimationFrame(ExecuteGame);
+  }
 }
 
 GetInput();
